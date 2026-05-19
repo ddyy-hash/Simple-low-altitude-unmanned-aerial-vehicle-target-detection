@@ -1,0 +1,32 @@
+{
+  "run_name": "yolov8x_custom_loss2",
+  "epochs": 300,
+  "final": {
+    "precision": 0.8242,
+    "recall": 0.74664,
+    "mAP50": 0.79704,
+    "mAP50_95": 0.48214,
+    "train_box_loss": 1.11585,
+    "train_cls_loss": 2.08711,
+    "train_dfl_loss": 1.01471,
+    "val_box_loss": 1.2539,
+    "val_cls_loss": 2.57312,
+    "val_dfl_loss": 1.01362
+  },
+  "best_mAP50": {
+    "epoch": 230,
+    "value": 0.79803
+  },
+  "best_mAP50_95": {
+    "epoch": 290,
+    "value": 0.48214
+  },
+  "training_setup": {
+    "base_model": "YOLOv8x",
+    "image_size": 1280,
+    "batch_size": 4,
+    "optimizer": "AdamW",
+    "schedule": "cosine_lr",
+    "cache": "ram"
+  }
+}

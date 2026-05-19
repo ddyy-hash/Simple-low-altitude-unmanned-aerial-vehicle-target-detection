@@ -1,0 +1,12 @@
+# Example YOLO dataset configuration.
+# Replace the paths with your local dataset paths before training.
+
+train: /path/to/train/images
+val: /path/to/val/images
+
+nc: 4
+names:
+  - class_0
+  - class_1
+  - class_2
+  - class_3

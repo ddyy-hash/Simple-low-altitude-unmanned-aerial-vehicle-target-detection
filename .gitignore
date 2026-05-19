@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Local datasets and generated runs
+data/
+datasets/
+raw_data/
+training_data/
+训练验证集/
+runs/
+outputs/
+predictions/
+wandb/
+
+# Model weights and exports
+*.pt
+*.pth
+*.onnx
+*.engine
+*.torchscript
+*.tflite
+*.mlmodel
+
+# Raw media
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.dav
+
+# Dataset annotations and caches
+*.cache
+*.DS_Store
+._*
+
+# Keep curated public figures
+!docs/figures/*.png
+!docs/figures/*.jpg
+
+# Editor files
+.idea/
+.vscode/
+Thumbs.db

@@ -1,0 +1,52 @@
+# Illumination-invariance module configuration for low-altitude aerial object detection.
+
+illumination_module:
+  module_type: IlluminationInvariantModule
+  loss_params:
+    lambda_sparse: 0.02
+    lambda_smooth: 0.08
+  training:
+    detection_weight: 1.0
+    illumination_weight: 0.5
+    illumination_lr: 0.00005
+    yolo_lr: 0.0001
+  network:
+    illumination_branch_channels: [3, 32, 16]
+    content_branch_channels: [3, 32, 16]
+    fusion_channels: [32, 16, 3]
+  data_augmentation:
+    hsv_h: 0.015
+    hsv_s: 0.4
+    hsv_v: 0.3
+
+training:
+  epochs: 400
+  batch_size: 4
+  image_size: 1280
+  patience: 150
+  optimizer: AdamW
+  scheduler: CosineAnnealingLR
+  warmup_epochs: 10
+  augmentation:
+    degrees: 15.0
+    translate: 0.3
+    scale: 0.7
+    shear: 8.0
+    perspective: 0.001
+    mosaic: 1.0
+    mixup: 0.2
+
+inference:
+  confidence_threshold: 0.25
+  save_illumination_results: true
+  output_formats: [images, txt, json]
+
+monitoring:
+  log_frequency: 10
+  save_checkpoint_frequency: 50
+  validate_frequency: 10
+
+hardware:
+  device: cuda
+  workers: 2
+  cache: ram
